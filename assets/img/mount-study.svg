@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 692" fill="none">
+<title>Transmission mount insert · isometric illustration</title>
+<defs>
+ <linearGradient id="face" x2=".23" y2="1"><stop stop-color="#f8fbff"/><stop offset=".18" stop-color="#d4e2f4"/><stop offset=".68" stop-color="#8397b4"/><stop offset="1" stop-color="#627997"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2=".97" y2=".5"><stop stop-color="#384e6b"/><stop offset=".24" stop-color="#768ead"/><stop offset=".63" stop-color="#b8cee6"/><stop offset=".88" stop-color="#d9e5f2"/><stop offset="1" stop-color="#7589a2"/></linearGradient>
+ <linearGradient id="edge" x2=".9" y2=".5"><stop stop-color="#bcd3f1"/><stop offset=".24" stop-color="#fff"/><stop offset=".65" stop-color="#d4e5fc"/><stop offset="1" stop-color="#869fbc"/></linearGradient>
+ <linearGradient id="side" x1=".1" y1=".05" x2=".9" y2=".9"><stop stop-color="#1b2b45"/><stop offset=".42" stop-color="#354e71"/><stop offset=".75" stop-color="#60799b"/><stop offset="1" stop-color="#243959"/></linearGradient>
+ <linearGradient id="inside"><stop stop-color="#152840"/><stop offset=".55" stop-color="#415576"/><stop offset="1" stop-color="#7d99ba"/></linearGradient>
+ <linearGradient id="rim" x2=".5" y2=".9"><stop stop-color="#607697"/><stop offset=".45" stop-color="#1b3150"/><stop offset="1" stop-color="#0f1e34"/></linearGradient>
+ <pattern id="layers" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><path d="M0 1H4" stroke="white" stroke-opacity=".25" stroke-width=".8"/></pattern>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <path id="front" d="M105 354Q102 347 108 342L177 298Q189 294 193 307V395L521 524V442Q524 431 536 439L607 540Q613 549 604 557L566 582Q555 589 540 584L178 443Q161 438 149 421Z"/>
+ <path id="flank" d="M535 438L700 218L774 321Q779 328 773 337L609 553Q611 546 605 538Z"/>
+ <path id="base" fill-rule="evenodd" d="M193 395L359 199 631 307 521 448V524ZM379 361a73 53 0 1 0 146 0a73 53 0 1 0 -146 0"/>
+</defs>
+<g stroke="#8fc6ff" stroke-width="1.15" opacity=".6">
+ <path d="M36 453L653 691M223 633L686 21M44 232L833 539" stroke-dasharray="13 9 3 8" opacity=".5"/>
+ <path d="M92 370L40 432M533 597L486 657M56 415L502 638M616 574L679 597M781 344L844 368M665 589L830 364"/>
+ <path d="M51 420l11-10M497 643l11-10M657 586l16 6M822 361l16 6" stroke-width="3"/>
+ <path d="M75 337L305 50M321 71L365 14M686 196L732 135M347 38L718 152" opacity=".5"/>
+ <ellipse cx="452" cy="361" rx="117" ry="84" stroke-dasharray="5 5"/>
+</g>
+<g stroke-linejoin="round" stroke-width="1.6" stroke="#b8dafa">
+ <use href="#base" fill="url(#floor)" fill-rule="evenodd"/>
+ <path fill="url(#rim)" d="M382 377A73 53 0 1 1 522 377C499 323 408 323 382 377Z" stroke="#657c9b"/>
+ <ellipse cx="452" cy="361" rx="73" ry="53" stroke="#d5eaff"/>
+ <path d="M192 395L359 199 392 213 229 409Z" fill="#294264" opacity=".4" stroke="none"/>
+ <g transform="matrix(1 .39 -.73 .9 261 380)" fill="#364e6d" stroke="#cad9ec" stroke-width=".75"><text x="0" y="0" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="3" font-size="28">NEOCAD</text></g>
+ <path d="M178 298L343 79Q355 76 359 88V200L193 395V307Z" fill="url(#inside)"/>
+ <path d="M106 344L273 125L341 79 177 298Z" fill="url(#edge)"/>
+ <path d="M176 299L341 80Q348 76 354 80L188 301Z" fill="#ebf6ff"/>
+ <path d="M191 308L357 87" stroke="#f2faff" stroke-width="3"/>
+ <path d="M193 395L207 378 521 502V524Z" fill="url(#edge)"/>
+ <use href="#flank" fill="url(#side)" stroke="#6786ab"/>
+ <path d="M521 446L686 224Q692 212 701 219L535 439Q526 434 521 446Z" fill="#eaf6ff"/>
+ <path d="M605 540L772 320" stroke="#8098b6" stroke-width="4"/>
+ <use href="#front" fill="url(#face)" stroke="#edfbff"/>
+ <use href="#front" filter="url(#grain)" opacity=".25" stroke="none"/>
+ <use href="#flank" filter="url(#grain)" opacity=".3" stroke="none"/>
+ <use href="#front" fill="url(#layers)" opacity=".44" stroke="none"/>
+ <path d="M193 395L521 524" stroke="white" stroke-width="2.6"/>
+</g>
+<g stroke="#88bfff" stroke-width="1.25">
+ <path d="M451 239V122L538 36H630M681 439L742 487H845M207 219L151 164H48"/>
+ <g fill="#102543" stroke-width="2"><circle cx="451" cy="239" r="5"/><circle cx="681" cy="439" r="5"/><circle cx="207" cy="219" r="5"/></g>
+ <path d="M412 362H491M451 331V391" opacity=".65"/>
+</g></svg>
