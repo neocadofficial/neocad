@@ -120,3 +120,30 @@ if (viewer) {
     }),
   );
 }
+
+const workLinks = document.querySelectorAll(".work-gallery a");
+if (workLinks.length && typeof HTMLDialogElement !== "undefined") {
+  const dialog = document.createElement("dialog");
+  dialog.className = "photo-view";
+  dialog.setAttribute("aria-label", "Enlarged photo");
+  dialog.innerHTML = '<img alt=""><button type="button" aria-label="Close photo">×</button>';
+  document.body.append(dialog);
+  const photo = dialog.querySelector("img");
+  workLinks.forEach((link) =>
+    link.addEventListener("click", (e) => {
+      // Ctrl, Shift or Cmd click still opens the image file in a new tab or window
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      photo.src = link.href;
+      photo.alt = link.querySelector("img").alt;
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener("click", (e) => {
+    if (e.target !== photo) dialog.close();
+  });
+}
+
+// Browsers can show the focus ring after a mouse click when a script moves focus, so track the last input
+document.addEventListener("pointerdown", () => document.documentElement.classList.add("by-pointer"), true);
+document.addEventListener("keydown", () => document.documentElement.classList.remove("by-pointer"), true);
