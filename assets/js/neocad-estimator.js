@@ -12,11 +12,13 @@
     ["Tinmorry TPU 95A", 0.03, 2],
     ["Polymaker PET-CF17", 0.05, 3],
     ["iSANMATE ASA-GF", 0.03, 3],
+    ["PA6-CF / PA612-CF nylon", 0.05, 3],
+    ["Polypropylene (PP)", 0.03, 1],
     ["Siraya Tech PPA-CF", 0.06, 4],
   ];
   const machines = [
     ["PLA / PETG", 1.75],
-    ["ABS / ASA", 2.5],
+    ["ABS / ASA / PP", 2.5],
     ["TPU", 2.25],
     ["Composite (CF / GF)", 3],
     ["PPA-CF", 3.5],

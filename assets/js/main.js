@@ -27,8 +27,9 @@
       "transmission-mount-bushing.html",
       "BRZ FR-S 86 GR86 · TPU 95A and 72D · Etsy and eBay",
     ],
+    ["Work", "work.html", "Gallery · 6G72 covers, hot tub filter adapter, 3000GT trim, S-10 handle, RC plane prop cover, NACA duct, scans"],
     ["Pricing guide", "pricing.html", "Materials, labor and printing estimate"],
-    ["Equipment", "equipment.html", "Bambu Lab H2C H2S A1 P1P X2D and Revopoint MetroY Pro scanner"],
+    ["Equipment", "equipment.html", "Bambu Lab H2C H2S A1 P1P X2D and Revopoint MetroY Pro scanner · nylon PA6-CF PA612-CF, PP, PPA-CF"],
     ["Build blog", "blog.html", "Projects, S13 cupholder and BRZ"],
     ["FBM Turbo BRZ", "blog/fbm-turbo-brz.html", "Daily driver and drift build"],
   ];

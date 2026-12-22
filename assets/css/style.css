@@ -1488,3 +1488,36 @@ body:has(.photo-view[open], .search-overlay.is-open) {
     max-height: 265px;
   }
 }
+
+.work-gallery {
+  columns: 3;
+  column-gap: clamp(18px, 2.1vw, 36px);
+}
+.work-gallery figure {
+  break-inside: avoid;
+  padding-bottom: 36px;
+}
+.work-gallery a {
+  display: block;
+}
+.work-gallery img {
+  width: 100%;
+  border-radius: 10px;
+}
+.work-gallery h2 {
+  font-size: 22px;
+  margin-top: 14px;
+}
+.work-gallery p {
+  margin-top: 6px;
+}
+@media (max-width: 1000px) {
+  .work-gallery {
+    columns: 2;
+  }
+}
+@media (max-width: 580px) {
+  .work-gallery {
+    columns: 1;
+  }
+}
