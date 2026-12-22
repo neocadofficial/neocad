@@ -17,3 +17,7 @@ Review fitment, prices, available materials, direct-order address, and external 
 ## Logo
 
 Keep the original N in assets/img/logo-nav-dark.png unchanged across all pages. CSS frames the N next to the wordmark. Do not redraw, recolor or replace it.
+
+## After changing styles or scripts
+
+Change the ?v= date on the style.css, main.js and neocad-estimator.js links in every page. Browsers then load the new file instead of a saved copy.

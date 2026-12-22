@@ -9,7 +9,7 @@
   const overlay = document.querySelector(".search-overlay"),
     input = document.querySelector("#search-input"),
     results = document.querySelector("#search-results");
-  const script = document.querySelector('script[src$="assets/js/main.js"]');
+  const script = document.querySelector('script[src*="assets/js/main.js"]');
   const root = new URL("../../", script.src);
   const pages = [
     ["Shifter Bushing Kit", "shifter-bushing-kit.html", "Front linkage and rear base · BRZ FR-S 86 GR86"],

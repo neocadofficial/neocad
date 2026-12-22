@@ -1489,35 +1489,56 @@ body:has(.photo-view[open], .search-overlay.is-open) {
   }
 }
 
-.work-gallery {
-  columns: 3;
-  column-gap: clamp(18px, 2.1vw, 36px);
+.work-head {
+  padding: 26px 0 22px;
 }
-.work-gallery figure {
-  break-inside: avoid;
-  padding-bottom: 36px;
+.work-head h1 {
+  font-size: clamp(30px, 3.2vw, 44px);
+}
+.work-head .lede {
+  font-size: 15px;
+  max-width: none;
+  margin-top: 8px;
+}
+.section.work-section {
+  padding-block: 26px 48px;
+}
+/* 12 pieces fill rows of 4, 3 or 2 evenly. Keep the count a multiple of 12. */
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
 }
 .work-gallery a {
   display: block;
 }
 .work-gallery img {
   width: 100%;
-  border-radius: 10px;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: 8px;
 }
 .work-gallery h2 {
-  font-size: 22px;
-  margin-top: 14px;
+  color: var(--ink);
+  font-size: 18px;
+  margin-top: 10px;
 }
 .work-gallery p {
-  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 4px;
 }
 @media (max-width: 1000px) {
   .work-gallery {
-    columns: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 580px) {
   .work-gallery {
-    columns: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .work-gallery h2 {
+    font-size: 16px;
   }
 }
