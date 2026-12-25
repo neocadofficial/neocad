@@ -144,6 +144,66 @@ if (workLinks.length && typeof HTMLDialogElement !== "undefined") {
   });
 }
 
+const emailButtons = document.querySelectorAll('a.btn[href^="mailto:"]');
+if (emailButtons.length && typeof HTMLDialogElement !== "undefined") {
+  const box = document.createElement("dialog");
+  box.className = "email-box";
+  box.setAttribute("aria-labelledby", "email-box-title");
+  box.innerHTML = `<h2 id="email-box-title"></h2>
+    <div data-request>
+      <a class="btn btn-primary" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfrYidO9qPT6kF_TWW9HWz_6OMVs-EHSp1DuxVFwleV5QASOg/viewform">Open request form</a>
+      <p>Lets you attach photos and CAD files. Needs a Google sign-in.</p>
+    </div>
+    <p>If your email app didn’t open, write to this address:</p>
+    <p class="email-address"></p>
+    <div>
+      <a class="btn" data-gmail target="_blank" rel="noopener">Open in Gmail</a>
+      <button type="button" class="btn btn-outline" data-copy="address">Copy address</button>
+      <button type="button" class="btn btn-outline" data-copy="message">Copy message</button>
+    </div>
+    <p class="email-status" role="status"></p>
+    <button type="button" class="email-close" aria-label="Close">×</button>`;
+  document.body.append(box);
+  const status = box.querySelector(".email-status");
+  const gmail = box.querySelector("[data-gmail]");
+  const copy = {};
+  // The link still opens the email app. Nothing visible happens when a visitor has none, so the box always shows.
+  emailButtons.forEach((link) =>
+    link.addEventListener("click", () => {
+      const mail = new URL(link.href);
+      const subject = mail.searchParams.get("subject") || "";
+      const custom = "requestForm" in link.dataset;
+      box.querySelector("h2").textContent = custom ? "Discuss a part" : "Email NeoCAD";
+      box.querySelector("[data-request]").hidden = !custom;
+      gmail.classList.toggle("btn-primary", !custom);
+      gmail.classList.toggle("btn-outline", custom);
+      copy.address = mail.pathname;
+      copy.message = mail.searchParams.get("body") || "";
+      box.querySelector(".email-address").textContent = copy.address;
+      box.querySelector('[data-copy="message"]').hidden = !copy.message;
+      gmail.href =
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(copy.address)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(copy.message)}`;
+      status.textContent = "";
+      box.showModal();
+    }),
+  );
+  box.querySelectorAll("[data-copy]").forEach((button) =>
+    button.addEventListener("click", async () => {
+      const kind = button.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(copy[kind]);
+        status.textContent = kind === "address" ? "Address copied." : "Message copied. Paste it into your email.";
+      } catch {
+        status.textContent = "Copying is blocked in this browser. Select the address above instead.";
+      }
+    }),
+  );
+  box.querySelector(".email-close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => {
+    if (e.target === box) box.close();
+  });
+}
+
 // Browsers can show the focus ring after a mouse click when a script moves focus, so track the last input
 document.addEventListener("pointerdown", () => document.documentElement.classList.add("by-pointer"), true);
 document.addEventListener("keydown", () => document.documentElement.classList.remove("by-pointer"), true);

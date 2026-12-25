@@ -5,7 +5,7 @@ Open index.html after extracting the ZIP. The HTML, fonts, scripts and images wo
 ## Editing the storefront
 
 - The 12 HTML pages share assets/css/style.css and assets/js/main.js. When adding a page, add it to the search list in main.js. Keep navigation and footer links consistent across pages.
-- Products use assets/js/product-pages.js. Keep option prices, product descriptions, shipping, marketplace links and catalog cards in sync. Orders create drafts in the visitor's email application. There is no automatic submission, payment processing or inventory tracking.
+- Products use assets/js/product-pages.js. Keep option prices, product descriptions, shipping, marketplace links and catalog cards in sync. Orders create drafts in the visitor's email application. Every email button also opens a box from main.js with the address, a Gmail link and copy buttons, for visitors with no email application. Buttons marked data-request-form also show the Google Form link for custom parts. Its address is in main.js. There is no automatic submission, payment processing or inventory tracking.
 - pricing.html and assets/js/neocad-estimator.js contain the published rates and estimator. If rates change, update both. The email link uses the current selections. The estimate excludes any applicable tax and dryer time.
 - The homepage drawing is a stylized illustration based on the supplied Fusion view. It is not a dimensioned manufacturing drawing. Actual product photographs are under Printed and Installed.
 - The Inter and Inter Tight fonts are served locally. Their licenses are in assets/fonts/. No FigCraft, RTK, Codex or Figma dependency is shipped with the website.

@@ -1430,10 +1430,63 @@ details p {
 .photo-view button:last-child:hover {
   background-color: #c7dfff;
 }
-.by-pointer :is(.photo-view button, .zoom, .work-gallery a) {
+.email-box {
+  border: 0;
+  border-radius: 9px;
+  padding: 28px;
+  width: min(92vw, 440px);
+  max-height: 94dvh;
+  background: white;
+  color: var(--ink);
+}
+.email-box::backdrop {
+  background: #040d1cb8;
+}
+.email-box h2 {
+  font-size: 28px;
+  padding-right: 44px;
+}
+.email-box .email-address {
+  color: var(--ink);
+  font-weight: 610;
+  font-size: min(18px, 5vw);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.email-box > div {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.email-box [data-request] {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.email-box [data-request] p {
+  font-size: 14px;
+}
+.email-box .email-status {
+  min-height: 1.64em;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.email-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  font-size: 26px;
+  line-height: 1;
+}
+.email-close:hover {
+  color: var(--blue);
+}
+.by-pointer :is(.photo-view button, .email-box :is(a, button), .zoom, .work-gallery a) {
   outline: none;
 }
-body:has(.photo-view[open], .search-overlay.is-open) {
+body:has(.photo-view[open], .email-box[open], .search-overlay.is-open) {
   overflow: hidden;
 }
 #quote-email {
