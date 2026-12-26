@@ -10,6 +10,12 @@
     />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="stylesheet" href="assets/css/style.css?v=20261225" />
+    <style>
+      .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 0 20px; margin-bottom: 34px; }
+      .fit label { margin-top: 0; }
+      .fit p { grid-column: 1 / -1; margin-top: 14px; }
+      @media (max-width: 580px) { .fit { grid-template-columns: 1fr; } .fit div + div { margin-top: 16px; } }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -76,8 +82,33 @@
         </div>
       </section>
       <section class="section tight">
+        <div class="container">
+          <form class="fit" id="fit" hidden>
+            <div>
+              <label for="fit-car">Your car</label>
+              <select id="fit-car">
+                <option value="">Show all parts</option>
+                <option value="first">Subaru BRZ, 2013 to 2020</option>
+                <option value="first">Scion FR-S, 2013 to 2016</option>
+                <option value="first">Toyota 86, 2017 to 2020</option>
+                <option value="second">Subaru BRZ, 2022 or newer</option>
+                <option value="second">Toyota GR86, 2022 or newer</option>
+                <option value="other">Another car</option>
+              </select>
+            </div>
+            <div id="fit-gearbox-field">
+              <label for="fit-gearbox">Transmission</label>
+              <select id="fit-gearbox">
+                <option value="">Choose one</option>
+                <option value="manual">Manual</option>
+                <option value="automatic">Automatic</option>
+              </select>
+            </div>
+            <p role="status" id="fit-status"></p>
+          </form>
+        </div>
         <div class="container shop-grid">
-          <a class="shop-product-card" href="transmission-mount-bushing.html"
+          <a class="shop-product-card" data-fit="manual" href="transmission-mount-bushing.html"
             ><div class="tile-img">
               <img
                 loading="lazy"
@@ -102,7 +133,7 @@
               <p>Main insert, bolt bushing or both. The full set is $30.</p>
               <strong>From $10</strong>
             </div></a
-          ><a class="shop-product-card" href="shifter-bushing-kit.html"
+          ><a class="shop-product-card" data-fit="manual" href="shifter-bushing-kit.html"
             ><div class="tile-img">
               <img loading="lazy" alt="Shifter bushing kit" src="assets/img/IMG_0873.webp" /><span
                 ><svg
@@ -123,7 +154,7 @@
               <p>Front linkage pair, rear base bushing with hardware or the full kit.</p>
               <strong>From $10</strong>
             </div></a
-          ><a class="shop-product-card" href="shifter-transmission-bundle.html"
+          ><a class="shop-product-card" data-fit="manual" href="shifter-transmission-bundle.html"
             ><div class="tile-img">
               <img loading="lazy" alt="Shifter + transmission bundle" src="assets/img/IMG_0877.webp" /><span
                 ><svg
@@ -144,7 +175,7 @@
               <p>Both complete sets. Save $5 over ordering them separately.</p>
               <strong>$55</strong>
             </div></a
-          ><a class="shop-product-card" href="visor-wheel-hanger.html"
+          ><a class="shop-product-card" data-fit="any" href="visor-wheel-hanger.html"
             ><div class="tile-img">
               <img
                 loading="lazy"
@@ -245,5 +276,28 @@
     </div>
 
     <script src="assets/js/main.js?v=20261225"></script>
+    <script>
+      // Keep data-fit on the cards in line with the Fitment section of each product page.
+      (() => {
+        const form = document.getElementById("fit"), car = document.getElementById("fit-car"), gearbox = document.getElementById("fit-gearbox");
+        const update = () => {
+          const other = car.value === "other", ready = other || (car.value && gearbox.value);
+          document.getElementById("fit-gearbox-field").hidden = other;
+          document.querySelectorAll(".shop-product-card").forEach((card) => {
+            card.hidden = Boolean(ready) && (other || !(card.dataset.fit === "any" || card.dataset.fit === gearbox.value));
+          });
+          document.getElementById("fit-status").innerHTML = !car.value ? ""
+            : other ? 'No catalog parts are listed for other cars yet. <a href="work.html">See custom work and ask about a part</a>.'
+            : !gearbox.value ? "Choose your transmission to see what fits."
+            : gearbox.value === "manual" ? "These parts are listed for your car. Include your model and year when you order so I can confirm fitment."
+            : `The bushings are for manual transmissions only. For the visor hanger, choose ${car.value} generation on its page.`;
+        };
+        form.hidden = false;
+        form.addEventListener("change", update);
+        form.addEventListener("submit", (e) => e.preventDefault());
+        // Browsers can restore earlier choices when a visitor comes back to the page.
+        addEventListener("pageshow", update);
+      })();
+    </script>
   </body>
 </html>
